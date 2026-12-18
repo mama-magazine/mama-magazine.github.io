@@ -475,11 +475,11 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     </div>
     <div class="queue reveal">
       <div class="qh">ПЛЕЙЛИСТ НАТАЛЬИ · НАЖМИ НА ПЕСНЮ</div>
-      <button class="qi on" type="button" data-src="t_icegergert.mp3" data-artist="Icegergert" data-title="Мать императрица"><b>01</b><div><span>Icegergert</span><small>«Мать императрица» · для настроения</small></div><em>▶</em></button>
-      <button class="qi" type="button" data-src="t_agutin.mp3" data-artist="Леонид Агутин" data-title="Лебеди"><b>02</b><div><span>Леонид Агутин</span><small>«Лебеди» · для души</small></div><em>▶</em></button>
-      <button class="qi" type="button" data-src="t_dmitrienko.mp3" data-artist="Ваня Дмитриенко" data-title="Шёлк"><b>03</b><div><span>Ваня Дмитриенко</span><small>«Шёлк» · чтобы подпевать</small></div><em>▶</em></button>
-      <button class="qi" type="button" data-src="t_zivert.mp3" data-artist="Zivert" data-title="Эгоистка"><b>04</b><div><span>Zivert</span><small>«Эгоистка» · для танцев</small></div><em>▶</em></button>
-      <button class="qi" type="button" data-src="t_krug.mp3" data-artist="Михаил Круг" data-title="Фраер"><b>05</b><div><span>Михаил Круг</span><small>«Фраер» · классика</small></div><em>▶</em></button>
+      <button class="qi on" type="button" data-src="t_icegergert.mp3?v=2" data-artist="Icegergert" data-title="Мать императрица"><b>01</b><div><span>Icegergert</span><small>«Мать императрица» · для настроения</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_agutin.mp3?v=2" data-artist="Леонид Агутин" data-title="Лебеди"><b>02</b><div><span>Леонид Агутин</span><small>«Лебеди» · для души</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_dmitrienko.mp3?v=2" data-artist="Ваня Дмитриенко" data-title="Шёлк"><b>03</b><div><span>Ваня Дмитриенко</span><small>«Шёлк» · чтобы подпевать</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_zivert.mp3?v=2" data-artist="Zivert" data-title="Эгоистка"><b>04</b><div><span>Zivert</span><small>«Эгоистка» · для танцев</small></div><em>▶</em></button>
+      <button class="qi" type="button" data-src="t_krug.mp3?v=2" data-artist="Михаил Круг" data-title="Фраер"><b>05</b><div><span>Михаил Круг</span><small>«Фраер» · классика</small></div><em>▶</em></button>
     </div>
     <img class="pt reveal" src="p_daughter.jpg" alt="Наталья и Дарина" loading="lazy" style="margin-top:22px">
     <div class="cap reveal">С дочкой они знают слова всех песен из этого плейлиста</div>
@@ -583,14 +583,14 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
 </section>
 </main>
 
-<audio id="music" src="bg_music.mp3" loop preload="auto"></audio>
+<audio id="music" src="bg_music.mp3?v=2" loop preload="auto"></audio>
 <audio id="trk" preload="none"></audio>
 <audio id="bday" src="bday.mp3" preload="auto"></audio>
 <button id="snd" aria-label="Музыка: выключить">♪</button>
 <script>
 {
 const cover=document.getElementById('cover');
-const mus=document.getElementById('music'),snd=document.getElementById('snd');mus.volume=.6;
+const mus=document.getElementById('music'),snd=document.getElementById('snd');mus.volume=1;
 function setSnd(p){snd.classList.toggle('play',p);snd.textContent=p?'♪':'✕';snd.setAttribute('aria-label',p?'Музыка: выключить':'Музыка: включить')}
 let userOff=false;
 function tryPlay(){if(userOff)return;const p=mus.play();if(p)p.then(()=>setSnd(true)).catch(()=>{setSnd(false);document.addEventListener('touchend',retry,{once:true,passive:true});document.addEventListener('click',retry,{once:true})})}
