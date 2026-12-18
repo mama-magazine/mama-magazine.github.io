@@ -577,7 +577,7 @@ footer{text-align:center;padding:30px 20px 60px;font-size:13px;color:var(--mut)}
     </div>
     <div id="wish"><h3>С днём рождения, мамочка!</h3><p>Пусть в твоей жизни будет столько же ярких премьер, путешествий и поводов для смеха, сколько в этом номере. И даже больше. Мы тебя очень любим!</p></div>
     <div class="sigs"><span>Дариша</span><span>Дёма</span><span>Дима</span><span>Лёня</span></div>
-    <div style="margin-top:30px"><button class="next" type="button" id="reread">↺ Перечитать номер</button></div>
+    <div style="margin-top:30px"><button class="next" type="button" id="reread">↺ Перечитать выпуск</button></div>
     <p style="margin:24px 0 0;font-size:13px;color:var(--mut)">Специальный выпуск «МАМА» · 18 декабря</p>
   </div>
 </section>
@@ -611,7 +611,7 @@ pp.addEventListener('click',e=>{e.stopPropagation();trk.paused?start():stop()});
 rows.forEach(r=>r.addEventListener('click',e=>{e.stopPropagation();if(r===cur&&!trk.paused){stop();return}const keep=bgWas||!mus.paused;if(!trk.paused)trk.pause();select(r);bgWas=keep;if(!mus.paused)mus.pause();trk.play().catch(()=>{})}));
 mus.addEventListener('play',()=>{if(!trk.paused){bgWas=true;mus.pause()}});
 sync();})();
-document.getElementById('openBtn').addEventListener('click',()=>{snd.classList.add('on');tryPlay();cover.classList.add('gone');document.body.classList.remove('locked');confetti(40);setTimeout(()=>cover.remove(),1300)});
+document.getElementById('openBtn').addEventListener('click',()=>{snd.classList.add('on');tryPlay();cover.classList.add('gone');document.body.classList.remove('locked');confetti(40)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -655,7 +655,7 @@ const bday=document.getElementById('bday');let bdayBg=false;
 function playBday(){const tr=document.getElementById('trk');if(tr&&!tr.paused)tr.pause();bdayBg=!mus.paused;mus.pause();bday.currentTime=0;bday.play().catch(()=>{})}
 bday.addEventListener('ended',()=>{if(bdayBg&&!userOff)mus.play().then(()=>setSnd(true)).catch(()=>{})});
 mus.addEventListener('play',()=>{if(!bday.paused&&!bday.ended){bday.pause()}});
-document.getElementById('reread').addEventListener('click',()=>{document.getElementById('p2').scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('reread').addEventListener('click',()=>{if(!bday.paused)bday.pause();const tr=document.getElementById('trk');if(tr&&!tr.paused)tr.pause();cover.classList.remove('gone');setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);document.documentElement.style.scrollBehavior='';document.body.classList.add('locked')},1150)});
 function unlockNext(id){const w=document.getElementById('next-'+id);if(w)w.classList.remove('wait')}
 // scratch
 const cv=document.getElementById('scratch'),tk=document.getElementById('ticket');let ctx,drawn=false,done=false;
